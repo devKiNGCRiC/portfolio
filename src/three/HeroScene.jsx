@@ -237,7 +237,7 @@ function Sea() {
   )
 }
 
-function World({ reducedMotion, onNavigate, onAvatar, getLabel }) {
+export function World({ reducedMotion, onNavigate, onAvatar, getLabel, sea = true }) {
   const group = useRef()
   const speed = useRef(0)
   useFrame((state) => {
@@ -245,7 +245,7 @@ function World({ reducedMotion, onNavigate, onAvatar, getLabel }) {
   })
   return (
     <group ref={group}>
-      <Sea />
+      {sea && <Sea />}
       <IndiaLand />
       <Peaks />
       <Trees />
