@@ -31,7 +31,7 @@ collections:
             widget: object
             fields:
               - { name: name, label: Real name, widget: string, hint: Used for titles and the boarding pass }
-              - { name: nickname, label: Nickname / brand, widget: string, hint: Shown in the logo, footer and by the guide }
+              - { name: nickname, label: Nickname / brand, widget: string, hint: 'Shown in the logo, footer and by the guide' }
               - { name: role, label: Role, widget: string }
               - { name: from, label: From, widget: string }
               - { name: grewUp, label: Grew up in, widget: string }
@@ -450,7 +450,7 @@ collections:
               - { name: region, label: Region / caption, widget: string }
               - { name: lat, label: Latitude text, widget: string, hint: 'e.g. 30.72°N' }
               - { name: lon, label: Longitude text, widget: string, hint: 'e.g. 79.61°E' }
-              - { name: src, label: Photo, widget: image, required: false, hint: Without a photo, an illustration is shown }
+              - { name: src, label: Photo, widget: image, required: false, hint: 'Without a photo, an illustration is shown' }
               - name: scene
                 label: Illustration
                 widget: select
