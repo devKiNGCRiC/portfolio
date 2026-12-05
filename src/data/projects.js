@@ -1,5 +1,8 @@
-import content from '../content/projects.json'
+import raw from '../content/projects.json'
+import { cleanUrls } from './safeUrl'
 import { links } from './profile'
+
+const content = cleanUrls(raw)
 
 export const projects = (content.projects ?? []).map((p) => ({
   features: [],

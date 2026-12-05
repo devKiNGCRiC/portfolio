@@ -1,5 +1,8 @@
-import content from '../content/guide.json'
+import raw from '../content/guide.json'
+import { cleanUrls } from './safeUrl'
 import { valleyRoute } from './travel'
+
+const content = cleanUrls(raw)
 
 /*
   The route through the site, in scroll order. Each stop's `id` must match a section id.

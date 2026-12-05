@@ -4,11 +4,30 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <!--
+      The admin page keeps your GitHub token, so it gets its own locked-down policy.
+      Sources follow https://sveltiacms.app/en/docs/security (base + GitHub backend).
+      Framing is blocked by the X-Frame-Options header in public/_headers.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; manifest-src blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
     <title>KiNG · Admin</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <!-- Sveltia CMS reads ./config.yml automatically -->
-    <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!--
+      Sveltia CMS reads ./config.yml automatically.
+      Pinned to one version with an integrity hash: if the file on unpkg ever changes,
+      the browser refuses to run it, so a hijacked package can't read your token.
+      To update: change the version, then regenerate the hash with
+        curl -sL https://unpkg.com/@sveltia/cms@<version>/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+    -->
+    <script
+      src="https://unpkg.com/@sveltia/cms@5.5.0/dist/sveltia-cms.js"
+      integrity="sha384-NsTUM3pMR2894KZMCn3vDlvccdO+hIiHFgtDuNbrbBtE0WNsjky1tmPZ0yWvkQ9j"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>

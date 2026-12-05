@@ -1,4 +1,7 @@
-import content from '../content/travel.json'
+import raw from '../content/travel.json'
+import { cleanUrls } from './safeUrl'
+
+const content = cleanUrls(raw)
 
 export const valleyRoute = content.valleyRoute ?? []
 export const tripToProduct = content.tripToProduct ?? []
