@@ -2,3 +2,6 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# private notes (admin how-to), never pushed
+private/
