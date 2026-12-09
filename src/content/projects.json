@@ -45,6 +45,50 @@
       "live": ""
     },
     {
+      "id": "cricmvp",
+      "name": "CricMVP",
+      "tagline": "A fair Player of the Match for gully cricket",
+      "status": "Completed",
+      "featured": false,
+      "year": "2026",
+      "image": "/photos/cricmvp-scoring.jpg",
+      "moreImages": [
+        "/photos/cricmvp-potm.jpg",
+        "/photos/cricmvp-scorecard.jpg"
+      ],
+      "summary": "A ball-by-ball cricket scorer for local and gully matches. It works fully offline on one phone, picks a fair Player of the Match with a points formula anyone can check, and makes a shareable card for every player. v1.0 is release-ready; the Play Store listing is next.",
+      "award": null,
+      "story": {
+        "problem": "In local matches the score lives in a notebook or in someone's memory, and Player of the Match goes to whoever hit the biggest six or has the loudest friends.",
+        "idea": "A scorer simple enough for a gully match, where every ball is saved the moment it's tapped, plus a Player of the Match formula that shows every point and judges each player against the match's own scoring rate, so a slow pitch doesn't punish anyone.",
+        "solution": "A native Android app in Kotlin. Every delivery is one row in an ordered ball log, and the score, scorecard, Player of the Match and cards are all worked out by replaying that log through a pure Kotlin scoring engine. Pro mode adds shot zones and wagon wheels, and gully house rules like last man stands are built in.",
+        "learned": "One source of truth makes hard things simple: undo became a delete, and a crash costs nothing. I learned to unit-test cricket's rules without an emulator (120+ tests) and to ship properly, with release signing, R8 and GitHub Actions CI."
+      },
+      "features": [
+        "Ball-by-ball scoring, all extras & wickets",
+        "Unlimited undo",
+        "Crash-safe, resumes mid-over",
+        "Fair Player of the Match",
+        "Shareable player cards",
+        "Pro mode: shot zones & wagon wheels",
+        "Gully house rules",
+        "Light & dark mode, TalkBack labels"
+      ],
+      "tech": [
+        "Kotlin",
+        "Android",
+        "MVVM",
+        "Room",
+        "Coroutines & Flow",
+        "Material 3",
+        "JUnit",
+        "GitHub Actions"
+      ],
+      "evolution": [],
+      "repo": "https://github.com/devKiNGCRiC/CricMVP",
+      "live": ""
+    },
+    {
       "id": "pinchpop",
       "name": "PinchPop",
       "tagline": "A photobooth you control with your hands",
@@ -310,25 +354,92 @@
       "evolution": [],
       "repo": "",
       "live": ""
+    },
+    {
+      "id": "vaultpad",
+      "name": "VaultPad",
+      "tagline": "My first desktop app: a notepad with a lock",
+      "status": "Completed",
+      "featured": false,
+      "year": "2026",
+      "image": "/photos/vaultpad-home.jpg",
+      "moreImages": [],
+      "summary": "A stylish, secure notepad for Windows, for stories, scripts and code. Notes save as you type, code gets coloured, and any note can be locked with a password and encrypted on disk. v1.0.0 is out on GitHub Releases.",
+      "award": null,
+      "story": {
+        "problem": "I write travel stories, video scripts and code, and Windows Notepad is too plain for all three. There was also no simple way to keep a private note private.",
+        "idea": "A notepad that opens as fast as Notepad, with the few extras I actually use (highlights, bookmarks, lists, code colouring) and a lock on any note.",
+        "solution": "An Electron app with a CodeMirror 6 editor. Locked notes are encrypted with AES-256-GCM, using a key made from the password with scrypt. The password is never stored, and the key only lives in memory while the note is open. Everything stays on the PC: no account, no internet.",
+        "learned": "Desktop development from zero: Electron's main and renderer processes, a sandboxed page with a small preload bridge, checking every request in the main process, and packaging an installer with electron-builder."
+      },
+      "features": [
+        "Autosave, restored after closing",
+        "Code colouring by file type",
+        "Marker highlights",
+        "Bookmarks",
+        "Bullet & numbered lists",
+        "Find & replace",
+        "Password-locked notes (AES-256-GCM)",
+        "Light & dark themes"
+      ],
+      "tech": [
+        "Electron",
+        "JavaScript",
+        "CodeMirror 6",
+        "Node.js crypto",
+        "esbuild",
+        "electron-builder"
+      ],
+      "evolution": [],
+      "repo": "https://github.com/devKiNGCRiC/vaultpad",
+      "live": ""
+    },
+    {
+      "id": "smartconvert",
+      "name": "SmartConvert",
+      "tagline": "A unit converter that speaks lakh and crore",
+      "status": "Completed",
+      "featured": false,
+      "year": "2026",
+      "image": "/photos/smartconvert-home.jpg",
+      "moreImages": [
+        "/photos/smartconvert-convert.jpg",
+        "/photos/smartconvert-units.jpg"
+      ],
+      "summary": "An offline Android unit converter built around India's long history of measurement: 90 units in 8 categories, including 22 traditional Indian units like tola, gaj and bigha. Results update as you type, big numbers read in lakh and crore, and three themes are drawn from Indian craft.",
+      "award": null,
+      "story": {
+        "problem": "Most converter apps ignore the units people in India still use every day, like bigha for land or tola for gold, and they show big numbers in millions instead of lakhs.",
+        "idea": "A converter that works anywhere in the world but feels at home in India, borrowing from measurement history: Harappan weights, the ivory scale from Lothal and Jaipur's Jantar Mantar.",
+        "solution": "A native Android app in Java with MVVM and Room. Custom Canvas views draw a real-time sundial, a magnitude dial for every result and history entries as railway tickets. One set of theme tokens drives three moods (Jantar Mantar, Bazaar, Truck Art), each in light and dark.",
+        "learned": "Building a token-based theme engine on Material 3, drawing custom views on Canvas, and testing the maths: 56 unit tests cover conversions, number formatting (including lakh and crore) and the Indian units."
+      },
+      "features": [
+        "90 units in 8 categories",
+        "22 Indian traditional units",
+        "Live results as you type",
+        "Magnitude dial",
+        "Lakh/crore or million formatting",
+        "Convert to every unit at once",
+        "History as railway tickets",
+        "Three moods, light & dark"
+      ],
+      "tech": [
+        "Java",
+        "Android",
+        "MVVM",
+        "Room",
+        "Material 3",
+        "Canvas",
+        "JUnit",
+        "Mockito"
+      ],
+      "evolution": [],
+      "repo": "https://github.com/devKiNGCRiC/smartconvert",
+      "live": ""
     }
   ],
   "workbench": [
-    {
-      "name": "smartconvert",
-      "title": "SmartConvert",
-      "note": "An offline Android unit converter with India's traditional units, lakh and crore numbers, and three craft-inspired themes",
-      "tech": "Java, Android, Room",
-      "group": "Mobile",
-      "repo": "",
-      "live": "",
-      "image": "/photos/smartconvert-home.jpg",
-      "badge": "Offline",
-      "points": [
-        "90 units in 8 categories",
-        "22 Indian units, from tola to bigha",
-        "Three moods: Jantar Mantar, Bazaar, Truck Art"
-      ]
-    },
     {
       "name": "katha-heritage-platform",
       "title": "KATHA",

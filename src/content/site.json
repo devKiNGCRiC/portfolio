@@ -139,8 +139,8 @@
     },
     {
       "text": "Ship a real fix or feature to someone else’s project",
-      "done": false,
-      "link": ""
+      "done": true,
+      "link": "https://github.com/emreocell/Praxi-Bot/pull/1108"
     },
     {
       "text": "Help the next beginner do the same",

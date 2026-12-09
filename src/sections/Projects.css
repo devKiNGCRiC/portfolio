@@ -166,7 +166,8 @@
 /* light cards get a black laptop with red details so it doesn't fade into the card */
 .skin--algovisualizer .laptop,
 .skin--devblog .laptop,
-.skin--tripwise .laptop {
+.skin--tripwise .laptop,
+.skin--vaultpad .laptop {
   --lap-body: #1c1c22;
   --lap-deck: #0e0e12;
   --lap-cam: var(--red);
@@ -1025,17 +1026,6 @@
 }
 
 /* ---------- workbench stickers: each in its app's own colours ---------- */
-.stk--smartconvert {
-  --k-bg: #262a6b;
-  --k-text: #f6eee8;
-  --k-title: #f4b9a2; /* Jaipur's pink sandstone */
-  --k-muted: #d5d3ef;
-  --k-line: #f4b9a2;
-  --k-frame: rgba(255, 255, 255, 0.5);
-  --k-stage: #1b1f52;
-  --k-font: var(--font-serif);
-}
-
 .stk--katha {
   --k-bg: #efe6d6;
   --k-text: #2a1a14;
@@ -1773,4 +1763,137 @@
   .wl-typing {
     display: none;
   }
+}
+
+/* CricMVP: the app's navy bar with its tricolour stripe, a tall condensed
+   scoreboard title, saffron tagline and chips shaped like the scoring pad */
+.skin--cricmvp {
+  --c-bg: linear-gradient(170deg, #0d1f6b 0%, #13277d 60%, #0b1a58 100%);
+  --c-text: #f4f6ff;
+  --c-muted: #cdd5f5;
+  --c-accent: #ff9933;
+  --c-title: #ffffff;
+  --c-chip-bg: #f3f4fa;
+  --c-chip-text: #0d1f6b;
+  --c-chip-radius: 8px;
+  --c-pop: #ffc72c;
+  --c-cta-pop: #ff9933;
+}
+
+.skin--cricmvp .pcard__art {
+  background: radial-gradient(ellipse 80% 70% at 50% 0%, #3a5bd9 0%, #13277d 55%, #0b1a58 100%);
+}
+
+.skin--cricmvp .pcard__title {
+  font-family: 'Bahnschrift', 'Arial Narrow', var(--font-display);
+  font-stretch: condensed;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.skin--cricmvp .pcard__tagline {
+  color: #ff9933;
+}
+
+.skin--cricmvp .btn--ink {
+  background: #ffc72c;
+  color: #0d1f6b;
+}
+
+/* the app bar's tricolour stripe along the top of the text */
+.skin--cricmvp .pcard__body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(#ff9933 0 33%, #fff 33% 66%, #138808 66%);
+}
+
+/* VaultPad: the app's warm paper sidebar, a navy padlock, monospace chips and
+   one yellow marker highlight on the tagline */
+.skin--vaultpad {
+  --c-bg: #f6f4ef;
+  --c-text: #1c1c22;
+  --c-muted: #4a4a52;
+  --c-accent: #1f2a44;
+  --c-title: #1f2a44;
+  --c-chip-bg: #ffffff;
+  --c-chip-text: #1f2a44;
+  --c-chip-line: #d8d4ca;
+  --c-chip-radius: 6px;
+  --c-pop: #1f2a44;
+  --c-cta-pop: #ffc400;
+}
+
+.skin--vaultpad .pcard__art {
+  background: linear-gradient(90deg, #ece8df 0 24%, #fbfaf7 24%);
+}
+
+.skin--vaultpad .pcard__title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.skin--vaultpad .pcard__tagline {
+  text-decoration: underline 0.5em #ffe46b;
+  text-decoration-skip-ink: none;
+  text-underline-offset: -0.3em;
+}
+
+.skin--vaultpad .chip {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 0.8em;
+}
+
+/* SmartConvert: Jantar Mantar's pink sandstone, a serif title in cream,
+   a faint jaali lattice and the magnitude dial's arc in the corner */
+.skin--smartconvert {
+  --c-bg:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07) 0 3px, transparent 4px) 0 0 / 26px 26px,
+    linear-gradient(165deg, #c86a56 0%, #b35a4a 55%, #9c4c40 100%);
+  --c-text: #fff7f0;
+  --c-muted: #fbe3d8;
+  --c-accent: #ffb36b;
+  --c-title: #fff7f0;
+  --c-title-font: var(--font-serif);
+  --c-chip-bg: #fcf3ec;
+  --c-chip-text: #5b2a22;
+  --c-chip-line: transparent;
+  --c-chip-radius: 999px 999px 8px 8px;
+  --c-pop: #5b2a22;
+  --c-cta-pop: #e87a2c;
+}
+
+.skin--smartconvert .pcard__art {
+  background: linear-gradient(180deg, #f2b8a2 0%, #e59a82 100%);
+}
+
+.skin--smartconvert .pcard__title {
+  font-weight: 700;
+}
+
+.skin--smartconvert .pcard__tagline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #ffd9a8;
+}
+
+.skin--smartconvert .btn--ink {
+  background: #fcf3ec;
+  color: #5b2a22;
+}
+
+.skin--smartconvert .pcard__body::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: -70px;
+  bottom: -70px;
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 10px solid rgba(255, 247, 240, 0.14);
+  clip-path: inset(0 0 50% 0);
 }

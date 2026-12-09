@@ -39,6 +39,10 @@
         {
           "name": "TypeScript",
           "level": "learning"
+        },
+        {
+          "name": "Kotlin",
+          "level": "learning"
         }
       ]
     },
@@ -88,6 +92,10 @@
         {
           "name": "Next.js",
           "level": "exploring"
+        },
+        {
+          "name": "Electron (desktop apps)",
+          "level": "learning"
         }
       ]
     },
@@ -152,6 +160,10 @@
           "level": "learning"
         },
         {
+          "name": "Android (Kotlin, MVVM, Room)",
+          "level": "learning"
+        },
+        {
           "name": "Flutter",
           "level": "exploring"
         }
@@ -188,6 +200,10 @@
         {
           "name": "GitHub",
           "level": "comfortable"
+        },
+        {
+          "name": "GitHub Actions (CI)",
+          "level": "learning"
         },
         {
           "name": "VS Code",

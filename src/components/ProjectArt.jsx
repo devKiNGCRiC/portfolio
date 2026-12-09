@@ -232,7 +232,88 @@ function AlgoArt() {
   )
 }
 
+// CricMVP: a gully pitch under the floodlights, stumps and a ball in flight
+function CricMVPArt() {
+  return (
+    <>
+      <div className="art__layer" style={{ '--d': 0.02 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMax slice">
+          <ellipse cx="300" cy="330" rx="420" ry="150" fill="#2dbe4f" {...stroke} />
+          <path d="M262 360 L280 200 L320 200 L338 360 Z" fill="#e8d6a8" {...stroke} />
+          {[288, 300, 312].map((x) => (
+            <rect key={x} x={x - 3} y="160" width="6" height="44" rx="2" fill="#fff" {...stroke} />
+          ))}
+          <path d="M283 160 H317" stroke="#ff9933" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="art__layer" style={{ '--d': 0.12 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+          <path d="M120 250 C 200 120, 380 60, 500 110" fill="none" stroke="#fff" strokeWidth="4" strokeDasharray="2 12" strokeLinecap="round" />
+          <circle cx="500" cy="110" r="16" fill="#e53935" {...stroke} />
+          <path d="M490 100 C 496 110, 496 112, 490 122" fill="none" stroke="#fff" strokeWidth="2" />
+        </svg>
+      </div>
+      <div className="art__layer art__pin" style={{ '--d': 0.16 }}>
+        <span className="sticker">6!</span>
+      </div>
+    </>
+  )
+}
+
+// VaultPad: a page of notes with a padlock clipped to it
+function VaultPadArt() {
+  return (
+    <>
+      <div className="art__layer" style={{ '--d': 0.02 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+          <rect x="170" y="40" width="260" height="300" rx="14" fill="#fff" {...stroke} />
+          {[80, 110, 140, 170, 200, 230, 260].map((y, i) => (
+            <rect key={y} x="200" y={y} width={[160, 200, 120, 190, 150, 200, 90][i]} height="10" rx="5" fill={i === 2 ? '#ffe46b' : '#d7d3c8'} />
+          ))}
+        </svg>
+      </div>
+      <div className="art__layer" style={{ '--d': 0.12 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+          <path d="M430 170 V140 A40 40 0 0 1 510 140 V170" fill="none" stroke="#17171a" strokeWidth="14" />
+          <rect x="410" y="165" width="120" height="100" rx="16" fill="#1f2a44" {...stroke} />
+          <circle cx="470" cy="205" r="12" fill="#ffc400" />
+          <rect x="465" y="210" width="10" height="28" rx="4" fill="#ffc400" />
+        </svg>
+      </div>
+    </>
+  )
+}
+
+// SmartConvert: Jantar Mantar's sandstone, a sundial and the magnitude dial
+function SmartConvertArt() {
+  return (
+    <>
+      <div className="art__layer" style={{ '--d': 0.02 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMax slice">
+          <circle cx="460" cy="80" r="40" fill="#ffd27a" {...stroke} />
+          <path d="M150 360 L150 230 L300 120 L450 230 L450 360 Z" fill="#e7a08a" {...stroke} />
+          <path d="M300 120 L300 360" stroke="#17171a" strokeWidth="3" />
+          <path d="M210 300 A90 90 0 0 1 390 300" fill="none" stroke="#fff3e6" strokeWidth="8" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="art__layer" style={{ '--d': 0.12 }}>
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+          <path d="M60 200 A80 80 0 0 1 220 200" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" />
+          <path d="M140 200 L182 140" stroke="#17171a" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="140" cy="200" r="10" fill="#e87a2c" {...stroke} />
+        </svg>
+      </div>
+      <div className="art__layer art__pin" style={{ '--d': 0.16 }}>
+        <span className="sticker">10 lakh m</span>
+      </div>
+    </>
+  )
+}
+
 const art = {
+  cricmvp: CricMVPArt,
+  vaultpad: VaultPadArt,
+  smartconvert: SmartConvertArt,
   safarnama: SafarnamaArt,
   wanderlink: WanderLinkArt,
   portfolio: PortfolioArt,

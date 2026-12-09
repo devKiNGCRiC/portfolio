@@ -12,7 +12,7 @@ import './Projects.css'
 
 // projects with their own card skin (see "card skins" in Projects.css);
 // anything added later from /admin gets the plain white card
-const SKINS = new Set(['wanderlens', 'pinchpop', 'algovisualizer', 'devblog', 'tripwise', 'safarnama', 'wanderlink'])
+const SKINS = new Set(['wanderlens', 'pinchpop', 'algovisualizer', 'devblog', 'tripwise', 'safarnama', 'wanderlink', 'cricmvp', 'vaultpad', 'smartconvert'])
 
 // On desktop the regular cards sit three to a row. When the last row would
 // be short, its cards grow (two left) or centre (one left) so there's no gap.
@@ -95,7 +95,6 @@ function ProjectCard({ project, size, onOpen }) {
 
 // workbench stickers wear their app's own colours (see "workbench stickers" in Projects.css)
 const BENCH_SKINS = {
-  smartconvert: 'smartconvert',
   'katha-heritage-platform': 'katha',
   'EcoVibes-Static-Website': 'ecovibes',
   blinktalk: 'blinktalk',
