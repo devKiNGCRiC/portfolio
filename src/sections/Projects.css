@@ -1476,63 +1476,88 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 160' preserveAspectRatio='none'%3E%3Cpath d='M0 90 L90 40 L170 80 L260 20 L360 75 L450 35 L540 70 L600 50 V160 H0Z' fill='%23b9cbdb'/%3E%3Cpath d='M0 120 L110 75 L200 110 L310 60 L420 105 L520 80 L600 100 V160 H0Z' fill='%2393abc0'/%3E%3Cpath d='M0 145 L60 128 L130 140 L220 118 L330 138 L430 122 L520 136 L600 126 V160 H0Z' fill='%236f8a7f'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
 }
 
-/* SafarNama: the app's night by a mountain lake, a glowing red-to-yellow italic
-   wordmark, a saffron Hindi tagline, eco-green accents and frosted-glass chips */
+/* SafarNama: the app's palace look. Maroon walls with a jaali lattice, golden
+   mountains behind the laptop, a fringe of arches, gold edges and the two-tone
+   Shrikhand wordmark. Colours come from the app's own tokens.css. */
 .skin--safarnama {
-  --c-bg: linear-gradient(165deg, #3a2b33 0%, #23242e 45%, #172028 100%);
-  --c-text: #f3efe9;
-  --c-muted: #d4d0cb;
-  --c-accent: #2dbe4f;
-  --c-title: #ffd21f;
-  --c-chip-bg: rgba(255, 255, 255, 0.1);
-  --c-chip-text: #f3efe9;
-  --c-chip-line: rgba(255, 255, 255, 0.35);
-  --c-pop: #ff4b2b;
-  --c-cta-pop: #ff4b2b;
+  --c-bg:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23e3b556' stroke-opacity='.09' stroke-width='1.6'%3E%3Cpath d='M32 2L42 22L62 32L42 42L32 62L22 42L2 32L22 22Z'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Cpath d='M0 14A14 14 0 0 0 14 0M50 0A14 14 0 0 0 64 14M64 50A14 14 0 0 0 50 64M14 64A14 14 0 0 0 0 50'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 56px 56px,
+    linear-gradient(180deg, #5d1020 0%, #4a0a18 45%, #2b030b 100%);
+  --c-text: #fff6e6;
+  --c-muted: #f0d8c4;
+  --c-accent: #e3b556;
+  --c-title: #f4e809;
+  --c-title-font: 'Shrikhand', var(--font-serif);
+  --c-chip-bg: #fffaf0;
+  --c-chip-text: #4a0a18;
+  --c-chip-line: #e3b556;
+  --c-pop: #e3b556;
+  --c-cta-pop: #ffc812;
 }
 
+/* golden hour over the mountains, as on the app's home page */
 .skin--safarnama .pcard__art {
+  border-bottom: 0;
   background:
-    radial-gradient(ellipse 70% 60% at 70% 25%, rgba(220, 230, 240, 0.18), transparent 70%),
-    linear-gradient(180deg, #2e3542 0%, #1d252f 60%, #14202a 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300' preserveAspectRatio='none'%3E%3Cpath d='M0 190L70 110L120 150L210 40L290 140L350 95L430 160L510 60L600 150V300H0Z' fill='%23b4532a'/%3E%3Cpath d='M210 40L238 75L218 70L205 88L190 64ZM510 60L536 88L516 84L502 100L488 80Z' fill='%23fff0c2'/%3E%3Cpath d='M0 230L90 170L190 220L300 160L410 225L500 180L600 220V300H0Z' fill='%237c1a2d'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat,
+    linear-gradient(180deg, #f0a500 0%, #ffc46b 45%, #e8590c 100%);
 }
 
+/* the fringe of palace arches the app's hero ends on */
+.skin--safarnama .pcard__art::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M0 22V13C4 13 6 11 7 8C11 8 13 6 14 4C17 4 19 2 20 0C21 2 23 4 26 4C27 6 29 8 33 8C34 11 36 13 40 13V22Z' fill='%235d1020'/%3E%3Cpath d='M0 13C4 13 6 11 7 8C11 8 13 6 14 4C17 4 19 2 20 0C21 2 23 4 26 4C27 6 29 8 33 8C34 11 36 13 40 13' fill='none' stroke='%23e3b556' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / 40px 22px repeat-x;
+}
+
+.skin--safarnama .art__laptop {
+  padding-bottom: 2.6rem;
+}
+
+/* "Safar" in red, "Nama" in yellow, with the logo's black outline and shadow
+   (Safar is 49.25% of the word's width in Shrikhand) */
 .skin--safarnama .pcard__title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  background: linear-gradient(90deg, #ff2d2d 0%, #ff6a1a 42%, #ffd21f 70%);
+  justify-self: start;
+  align-self: start;
+  width: fit-content;
+  padding: 0.05em 0.08em 0.05em 0;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0;
+  background: linear-gradient(90deg, #ff1f38 49.25%, #f4e809 49.25%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 14px rgba(255, 90, 40, 0.45));
+  filter: drop-shadow(1.5px 0 0 #17110d) drop-shadow(-1.5px 0 0 #17110d) drop-shadow(0 1.5px 0 #17110d)
+    drop-shadow(0 -1.5px 0 #17110d) drop-shadow(2px 2px 0 #17110d);
 }
 
 .skin--safarnama .pcard__tagline {
-  color: #ffb84d;
+  color: #ffd591;
 }
 
-.skin--safarnama .chip {
-  backdrop-filter: blur(6px);
+.skin--safarnama .btn--ink {
+  background: linear-gradient(90deg, #c2410c, #cf1020);
+  color: #fff;
 }
 
-/* the eco-tourism pill, as on the app */
-.skin--safarnama .status {
-  border-color: #2dbe4f;
-}
-
+/* सफ़र, as painted across the app's hero */
 .skin--safarnama .pcard__body::before {
-  content: 'सफ़रनामा';
+  content: 'सफ़र';
   position: absolute;
   z-index: -1;
-  top: 2.6rem;
-  right: -0.6rem;
+  top: 4rem;
+  right: 1.4rem;
   font-family: 'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', serif;
-  font-size: 5.5rem;
+  font-size: 3rem;
   font-weight: 700;
-  line-height: 1;
-  color: rgba(255, 196, 60, 0.05);
+  line-height: 1.4;
+  color: rgba(227, 181, 86, 0.28);
   pointer-events: none;
 }
 

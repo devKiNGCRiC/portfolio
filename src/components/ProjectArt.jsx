@@ -405,7 +405,7 @@ export default function ProjectArt({ project, shot, onShot }) {
   }
 
   // web apps open on a clay laptop; the screen keeps roughly the screenshot's shape
-  const ratio = Math.min(2.2, Math.max(1.6, shot.w / shot.h))
+  const ratio = Math.min(2.2, Math.max(1.44, shot.w / shot.h))
   return (
     <>
       <div className="art__layer art__laptop" style={{ '--d': 0.08 }}>
